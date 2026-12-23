@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Josua Loos</title>
+  <meta name="description" content="Computer science student working on GPUs, scheduling and semiconductors. Internships at TSMC, BMW Group and Tuenkers.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Josua Loos">
+  <meta property="og:description" content="Computer science student working on GPUs, scheduling and semiconductors.">
+  <meta property="og:url" content="https://josualoos.github.io/site/">
+  <meta property="og:image" content="https://josualoos.github.io/site/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://josualoos.github.io/site/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Pick the language before the first paint: ?lang=de, ?lang=zh or ?lang=en in the address,
+    // otherwise the last choice on this device, otherwise English.
+    (function (root) {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+      if (!/^(en|de|zh)$/.test(lang)) lang = 'en';
+      root.dataset.lang = lang;
+      root.lang = lang === 'zh' ? 'zh-Hant-TW' : lang;
+      root.classList.add('js');
+    })(document.documentElement);
+  </script>
+</head>
+
+<!--
+  How the three languages work: every text appears three times in a row, as
+  <span lang="en">, <span lang="de"> and <span lang="zh-Hant">. The style sheet shows
+  only the active one. To change a text, edit all three lines.
+-->
+
+<body>
+<a class="skip" href="#experience">
+  <span lang="en">Skip to content</span>
+  <span lang="de">Zum Inhalt springen</span>
+  <span lang="zh-Hant">跳到主要內容</span>
+</a>
+
+<header class="top" id="top">
+  <a class="top-name" href="#top">Josua Loos</a>
+
+  <nav id="nav" class="nav" aria-label="Sections" data-aria-label-de="Abschnitte" data-aria-label-zh="頁面區段">
+    <a href="#experience"><span lang="en">Experience</span><span lang="de">Erfahrung</span><span lang="zh-Hant">經歷</span></a>
+    <a href="#thesis"><span lang="en">Thesis</span><span lang="de">Bachelorarbeit</span><span lang="zh-Hant">論文</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="de">Projekte</span><span lang="zh-Hant">專案</span></a>
+    <a href="#education"><span lang="en">Education</span><span lang="de">Ausbildung</span><span lang="zh-Hant">學歷</span></a>
+    <a href="#skills"><span lang="en">Skills</span><span lang="de">Kenntnisse</span><span lang="zh-Hant">技能</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span><span lang="zh-Hant">聯絡</span></a>
+  </nav>
+
+  <div class="langs" role="group" aria-label="Language" data-aria-label-de="Sprache" data-aria-label-zh="語言">
+    <button type="button" data-set-lang="en" lang="en-US" aria-pressed="true" title="English">EN</button>
+    <button type="button" data-set-lang="zh" lang="zh-TW" aria-pressed="false" title="繁體中文">繁中</button>
+    <button type="button" data-set-lang="de" lang="de-DE" aria-pressed="false" title="Deutsch">DE</button>
+  </div>
+
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-aria-label-de="Menü" data-aria-label-zh="選單"><i></i></button>
+  <div class="film-line" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- ───────────── Intro ───────────── -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Josua Loos</h1>
+      <p class="lead">
+        <span lang="en">Computer science student working on GPUs, scheduling and semiconductors.</span>
+        <span lang="de">Informatikstudent mit Fokus auf GPUs, Scheduling und Halbleiter.</span>
+        <span lang="zh-Hant">資訊科學學生，專注於 GPU、排程與半導體。</span>
+      </p>
+      <p class="print-only" id="print-contact">josualoos05@gmail.com</p>
+      <p class="hero-note">
+        <span lang="en">On a GPU as in a chip fab, competing tasks have to share limited resources. That is the problem I enjoy most.</span>
+        <span lang="de">Auf der GPU wie in der Chipfabrik müssen sich konkurrierende Aufgaben knappe Ressourcen teilen. Dieses Problem reizt mich am meisten.</span>
+        <span lang="zh-Hant">無論是 GPU 還是晶圓廠，彼此競爭的工作都得共享有限的資源。這正是我最喜歡鑽研的問題。</span>
+      </p>
+      <p class="actions">
+        <a class="button" href="mailto:josualoos05@gmail.com"><span lang="en">Email me</span><span lang="de">E-Mail schreiben</span><span lang="zh-Hant">寫信給我</span></a>
+        <button type="button" class="button quiet" data-print><span lang="en">Save CV as PDF</span><span lang="de">Lebenslauf als PDF</span><span lang="zh-Hant">將履歷存成 PDF</span></button>
+      </p>
+    </div>
+    <div class="portrait">
+      <canvas id="wafer" aria-hidden="true"></canvas>
+      <img fetchpriority="high" src="assets/josua-800.webp"
+           srcset="assets/josua-520.webp 520w, assets/josua-800.webp 800w, assets/josua-1100.webp 1100w"
+           sizes="(min-width: 900px) 48vw, 90vw" width="1100" height="1174"
+           alt="Josua Loos, smiling, in a black T-shirt, holding an RTX PRO 6000 graphics card"
+           data-alt-de="Josua Loos lächelt in die Kamera, trägt ein schwarzes T-Shirt und hält eine RTX PRO 6000 Grafikkarte"
+           data-alt-zh="Josua Loos 身穿黑色 T 恤，面帶微笑，手持一張 RTX PRO 6000 顯示卡">
+    </div>
+  </section>
+
+  <!-- ───────────── Schedule: --s = start month, --n = length in months, counted from October 2023 ───────────── -->
+  <section class="schedule" aria-labelledby="h-schedule">
+    <h2 id="h-schedule">
+      <span lang="en">My degree, and what ran alongside it</span>
+      <span lang="de">Mein Studium und was parallel lief</span>
+      <span lang="zh-Hant">大學學業，與同步進行的經歷</span>
+    </h2>
+
+    <div class="chart" id="chart">
+      <div class="years" aria-hidden="true">
+        <span style="--s:3">2024</span><span style="--s:15">2025</span><span style="--s:27">2026</span><span style="--s:39">2027</span>
+      </div>
+
+      <div class="lane" style="--c:var(--film-190)">
+        <h3><span lang="en">Degree</span><span lang="de">Studium</span><span lang="zh-Hant">學業</span></h3>
+        <ul class="track">
+          <li class="bar" style="--s:0;--n:42"><a href="#education">
+            <span lang="en">B.Sc. Computer Science, Mainz University<span class="vh">, October 2023 to March 2027 (expected)</span></span>
+            <span lang="de">B.Sc. Informatik, Universität Mainz<span class="vh">, Oktober 2023 bis März 2027 (voraussichtlich)</span></span>
+            <span lang="zh-Hant">資訊科學學士，美因茲大學<span class="vh">，2023 年 10 月至 2027 年 3 月（預計）</span></span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="lane jobs-lane" style="--c:var(--gold)">
+        <h3><span lang="en">Internships</span><span lang="de">Praktika</span><span lang="zh-Hant">實習</span></h3>
+        <ul class="track">
+          <li class="bar" style="--s:10;--n:3"><a href="#tuenkers">Tuenkers<span class="vh">, <span lang="en">August to October 2024</span><span lang="de">August bis Oktober 2024</span><span lang="zh-Hant">2024 年 8 月至 10 月</span></span></a></li>
+          <li class="bar" style="--s:17;--n:6"><a href="#bmw"><span lang="en">BMW Group</span><span lang="de">BMW Group</span><span lang="zh-Hant">BMW 集團</span><span class="vh">, <span lang="en">March to August 2025</span><span lang="de">März bis August 2025</span><span lang="zh-Hant">2025 年 3 月至 8 月</span></span></a></li>
+          <li class="bar" style="--s:35;--n:3"><a href="#tsmc"><span lang="en">TSMC</span><span lang="de">TSMC</span><span lang="zh-Hant">臺積電</span><span class="vh">, <span lang="en">September to November 2026</span><span lang="de">September bis November 2026</span><span lang="zh-Hant">2026 年 9 月至 11 月</span></span></a></li>
+        </ul>
+      </div>
+
+      <div class="lane" style="--c:var(--film-250)">
+        <h3><span lang="en">Teaching</span><span lang="de">Lehre</span><span lang="zh-Hant">教學</span></h3>
+        <ul class="track">
+          <li class="bar" style="--s:12;--n:5"><a href="#engagement">
+            <span lang="en">Math and program&shy;ming<span class="vh"> tutor, October 2024 to February 2025</span></span>
+            <span lang="de">Mathe und Program&shy;mieren<span class="vh">, Tutor, Oktober 2024 bis Februar 2025</span></span>
+            <span lang="zh-Hant">數學、程式設計<span class="vh">助教，2024 年 10 月至 2025 年 2 月</span></span>
+          </a></li>
+          <li class="bar" style="--s:22;--n:14"><a href="#engagement">
+            <span lang="en">Database systems lab<span class="vh"> tutor, August 2025 to September 2026</span></span>
+            <span lang="de">Datenbanken-Praktikum<span class="vh">, Tutor, August 2025 bis September 2026</span></span>
+            <span lang="zh-Hant">資料庫實作課程<span class="vh">助教，2025 年 8 月至 2026 年 9 月</span></span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="lane" style="--c:var(--film-310)">
+        <h3><span lang="en">Scholarships</span><span lang="de">Stipendien</span><span lang="zh-Hant">獎學金</span></h3>
+        <ul class="track">
+          <li class="bar" style="--s:4;--n:27.5"><a href="#engagement">Evangelisches Studienwerk Villigst<span class="vh">, <span lang="en">February 2024 to May 2026</span><span lang="de">Februar 2024 bis Mai 2026</span><span lang="zh-Hant">2024 年 2 月至 2026 年 5 月</span></span></a></li>
+          <li class="bar" style="--s:31.5;--n:10.5"><a href="#engagement">
+            <span lang="en">German Academic Scholarship Foundation<span class="vh">, since May 2026</span></span>
+            <span lang="de">Studienstiftung des deutschen Volkes<span class="vh">, seit Mai 2026</span></span>
+            <span lang="zh-Hant">德國國家學術基金會<span class="vh">，2026 年 5 月起</span></span>
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="now" id="now" hidden><span><span lang="en">today</span><span lang="de">heute</span><span lang="zh-Hant">今天</span></span></div>
+    </div>
+  </section>
+
+  <!-- ───────────── Experience ───────────── -->
+  <section class="wrap" id="experience">
+    <h2><span lang="en">Experience</span><span lang="de">Berufserfahrung</span><span lang="zh-Hant">實習經歷</span></h2>
+
+    <article class="entry" id="tsmc">
+      <header>
+        <h3><span lang="en">TSMC</span><span lang="de">TSMC</span><span lang="zh-Hant">臺積電</span></h3>
+        <p>
+          <span lang="en">Intern, Intelligent Scheduling Development Department</span>
+          <span lang="de">Praktikant, Intelligent Scheduling Development Department</span>
+          <span lang="zh-Hant">實習生，Intelligent Scheduling Development Department</span>
+        </p>
+        <p class="meta">
+          <span lang="en">Taiwan Semiconductor Manufacturing Company, Taichung, Taiwan</span>
+          <span lang="de">Taiwan Semiconductor Manufacturing Company, Taichung, Taiwan</span>
+          <span lang="zh-Hant">TSMC，臺灣臺中</span>
+        </p>
+        <p class="meta when">
+          <span lang="en">Sep – Nov 2026</span>
+          <span lang="de">Sep. – Nov. 2026</span>
+          <span lang="zh-Hant">2026 年 9 月 – 11 月</span>
+        </p>
+      </header>
+      <div>
+        <p class="outcome">
+          <span lang="en">Developed an alarm system that detects equipment left idle by inefficient scheduling.</span>
+          <span lang="de">Alarmsystem entwickelt, das Fertigungsanlagen erkennt, die durch ineffizientes Scheduling ungenutzt bleiben.</span>
+          <span lang="zh-Hant">開發警示系統，偵測因排程效率不佳而閒置的機台。</span>
+        </p>
+        <ul>
+          <li>
+            <span lang="en">Production scheduling and dispatching for semiconductor manufacturing with heuristic models</span>
+            <span lang="de">Produktionsplanung und Dispatching in der Halbleiterfertigung mit heuristischen Scheduling-Modellen</span>
+            <span lang="zh-Hant">以啟發式模型進行半導體製造的生產排程與派工</span>
+          </li>
+          <li>
+            <span lang="en">Front-end-of-line scope: lithography, etching, deposition, ion implantation, cleaning, oxidation, diffusion, CMP, metrology and inspection</span>
+            <span lang="de">Prozessumfang Front-End-of-Line: Lithografie, Ätzen, Abscheidung, Ionenimplantation, Reinigung, Oxidation, Diffusion, CMP, Metrologie und Inspektion</span>
+            <span lang="zh-Hant">涵蓋前段製程（FEOL）：微影、蝕刻、沉積、離子植入、清洗、氧化、擴散、化學機械研磨、量測與檢測</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="bmw">
+      <header>
+        <h3><span lang="en">BMW Group</span><span lang="de">BMW Group</span><span lang="zh-Hant">BMW 集團</span></h3>
+        <p>
+          <span lang="en">Intern, Entire Vehicle Quality Management <span class="nb">(Data Analytics)</span></span>
+          <span lang="de">Praktikant, Gesamtfahrzeug-Qualitätsmanagement <span class="nb">(Data Analytics)</span></span>
+          <span lang="zh-Hant">實習生，整車品質管理（資料分析）</span>
+        </p>
+        <p class="meta">
+          <span lang="en">Dingolfing, Germany</span>
+          <span lang="de">Werk Dingolfing</span>
+          <span lang="zh-Hant">德國 Dingolfing</span>
+        </p>
+        <p class="meta when">
+          <span lang="en">Mar – Aug 2025</span>
+          <span lang="de">März – Aug. 2025</span>
+          <span lang="zh-Hant">2025 年 3 月 – 8 月</span>
+        </p>
+      </header>
+      <div>
+        <p class="outcome">
+          <span lang="en">Designed and built the audit KPI reporting now used by more than 200 employees in all BMW Group plants worldwide.</span>
+          <span lang="de">Audit-KPI-Reporting entworfen und umgesetzt, das heute über 200 Anwender in allen Werken der BMW Group weltweit nutzen.</span>
+          <span lang="zh-Hant">設計並建置稽核 KPI 報表系統，目前 BMW 集團全球所有工廠共有超過 200 名員工使用。</span>
+        </p>
+        <ul>
+          <li>
+            <span lang="en">Replaces repetitive manual reporting. KPI logic developed and validated with the process owners, SQL queries and data pipelines on AWS and Oracle</span>
+            <span lang="de">Ersetzt wiederkehrendes manuelles Reporting. KPI-Logik mit den Prozessverantwortlichen entwickelt und validiert, SQL-Abfragen und Datenpipelines auf AWS und Oracle</span>
+            <span lang="zh-Hant">取代重複的人工報表。與流程負責人共同制定並驗證 KPI 邏輯，並在 AWS 與 Oracle 上建置 SQL 查詢與資料管線</span>
+          </li>
+          <li>
+            <span lang="en">Python early-warning tool for time-critical Conformity of Production inspection orders, using machine learning and mathematically modeled thresholds</span>
+            <span lang="de">Frühwarnwerkzeug in Python für zeitkritische Conformity-of-Production-Prüfaufträge, mit maschinellem Lernen und mathematisch modellierten Schwellwerten</span>
+            <span lang="zh-Hant">以 Python 開發預警工具，運用機器學習與數學建模的門檻值，監控具時效性的品質一致性（CoP）檢驗工單</span>
+          </li>
+          <li>
+            <span lang="en">Python application that prioritizes warranty data and clusters affected components with machine learning</span>
+            <span lang="de">Python-Anwendung, die Gewährleistungsdaten priorisiert und betroffene Bauteile mit maschinellem Lernen clustert</span>
+            <span lang="zh-Hant">以 Python 開發應用程式，排定保固資料的處理優先順序，並以機器學習將受影響的零組件分群</span>
+          </li>
+          <li>
+            <span lang="en">Supplier quality management for electrical and electronic components: ECUs, sensors, actuators, communication systems, power electronics and ASICs</span>
+            <span lang="de">Lieferantenqualitätsmanagement für elektrische und elektronische Komponenten: Steuergeräte, Sensoren, Aktoren, Kommunikationssysteme, Leistungselektronik und ASICs</span>
+            <span lang="zh-Hant">電機電子零組件的供應商品質管理：電子控制單元（ECU）、感測器、致動器、通訊系統、電力電子與 ASIC</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry" id="tuenkers">
+      <header>
+        <h3>Tuenkers</h3>
+        <p>
+          <span lang="en">Intern, Project Management</span>
+          <span lang="de">Praktikant, Projektmanagement</span>
+          <span lang="zh-Hant">實習生，專案管理</span>
+        </p>
+        <p class="meta">
+          <span lang="en">Tuenkers Automation Technology (Jiangsu) Co., Ltd., Taicang (Suzhou), China</span>
+          <span lang="de">Tuenkers Automation Technology (Jiangsu) Co., Ltd., Taicang (Suzhou), China</span>
+          <span lang="zh-Hant">Tuenkers Automation Technology（江蘇），中國太倉（蘇州）</span>
+        </p>
+        <p class="meta when">
+          <span lang="en">Aug – Oct 2024</span>
+          <span lang="de">Aug. – Okt. 2024</span>
+          <span lang="zh-Hant">2024 年 8 月 – 10 月</span>
+        </p>
+      </header>
+      <div>
+        <p class="outcome">
+          <span lang="en">Worked with customers and the Chinese team in English and Mandarin.</span>
+          <span lang="de">Zusammenarbeit mit Kunden und dem chinesischen Team auf Englisch und Mandarin.</span>
+          <span lang="zh-Hant">以英文和中文，與客戶及當地團隊合作。</span>
+        </p>
+        <ul>
+          <li>
+            <span lang="en">Assisted in production planning and in analyzing and optimizing production and sales processes</span>
+            <span lang="de">Mitarbeit an der Produktionsplanung sowie an der Analyse und Optimierung von Produktions- und Vertriebsprozessen</span>
+            <span lang="zh-Hant">協助生產規劃，並參與生產與銷售流程的分析與最佳化</span>
+          </li>
+          <li>
+            <span lang="en">Supported IT operations at the headquarters: network layout design, server management and monitoring, IT fixed asset projects</span>
+            <span lang="de">IT-Betrieb am Hauptsitz: Netzwerkplanung, Server-Management und -Monitoring, Projekte zum IT-Anlagevermögen</span>
+            <span lang="zh-Hant">支援總部 IT 營運：網路規劃、伺服器管理與監控、IT 固定資產專案</span>
+          </li>
+          <li>
+            <span lang="en">Joined the sales team on customer visits in Shanghai, Nanjing (SAIC), Beijing (Benz), Shenyang (BMW) and Changchun (Audi), with insight into the distribution network and customer needs</span>
+            <span lang="de">Kundenbesuche mit dem Vertrieb in Shanghai, Nanjing (SAIC), Peking (Benz), Shenyang (BMW) und Changchun (Audi), mit Einblick in Vertriebsnetz und Kundenbedarf</span>
+            <span lang="zh-Hant">隨業務團隊拜訪上海、南京（上汽）、北京（賓士）、瀋陽（BMW）與長春（Audi）的客戶，深入了解銷售通路與客戶需求</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ───────────── Bachelor's thesis ───────────── -->
+  <section class="thesis" id="thesis">
+    <div class="wrap">
+      <h2 class="print-only"><span lang="en">Bachelor’s thesis</span><span lang="de">Bachelorarbeit</span><span lang="zh-Hant">學士論文</span></h2>
+      <p class="print-only when"><span lang="en">In progress</span><span lang="de">In Bearbeitung</span><span lang="zh-Hant">進行中</span></p>
+      <div class="thesis-head">
+        <h2>
+          <span lang="en">Can manual placement beat the GPU’s own scheduler?</span>
+          <span lang="de">Schlägt manuelle Platzierung den Scheduler der GPU?</span>
+          <span lang="zh-Hant">手動配置工作，能否勝過 GPU 內建的排程器？</span>
+        </h2>
+        <div>
+          <p>
+            <span lang="en"><strong>Bachelor’s thesis, in progress.</strong> Two kernels share one GPU: one is compute-intensive, the other memory-intensive. I assign their work to the streaming multiprocessors (SMs) by hand, so that both overlap as much as possible.</span>
+            <span lang="de"><strong>Bachelorarbeit, in Bearbeitung.</strong> Zwei Kernels teilen sich eine GPU: Der eine ist rechenintensiv, der andere speicherintensiv. Ich verteile ihre Arbeit von Hand auf die Streaming-Multiprozessoren (SMs), damit sich beide möglichst stark überlappen.</span>
+            <span lang="zh-Hant"><strong>學士論文，進行中。</strong>兩個 kernel 共用一顆 GPU：一個是運算密集型，另一個是記憶體密集型。我手動將工作分配到各個串流多處理器（SM），讓兩者盡可能重疊執行。</span>
+          </p>
+        </div>
+      </div>
+
+      <figure class="sim" id="sim">
+        <div class="sim-row" data-mode="hardware">
+          <h3><span lang="en">Hardware scheduler</span><span lang="de">Hardware-Scheduler</span><span lang="zh-Hant">硬體排程器</span></h3>
+          <canvas aria-hidden="true"></canvas>
+          <div class="spans">
+            <p class="compute" style="--a:0;--b:.5"><span lang="en">compute-intensive kernel</span><span lang="de">rechenintensiver Kernel</span><span lang="zh-Hant">運算密集型 kernel</span></p>
+            <p class="memory" style="--a:.48;--b:1"><span lang="en">memory-intensive kernel</span><span lang="de">speicherintensiver Kernel</span><span lang="zh-Hant">記憶體密集型 kernel</span></p>
+          </div>
+        </div>
+        <div class="sim-row" data-mode="manual">
+          <h3><span lang="en">Manual placement</span><span lang="de">Manuelle Platzierung</span><span lang="zh-Hant">手動配置</span></h3>
+          <canvas aria-hidden="true"></canvas>
+          <div class="spans">
+            <p class="compute" style="--a:0;--b:.6"><span lang="en">compute-intensive kernel</span><span lang="de">rechenintensiver Kernel</span><span lang="zh-Hant">運算密集型 kernel</span></p>
+            <p class="memory" style="--a:0;--b:.6"><span lang="en">memory-intensive kernel</span><span lang="de">speicherintensiver Kernel</span><span lang="zh-Hant">記憶體密集型 kernel</span></p>
+            <p class="saved"><span lang="en">time saved</span><span lang="de">gesparte Zeit</span><span lang="zh-Hant">省下的時間</span></p>
+          </div>
+        </div>
+        <figcaption>
+          <span lang="en">Simplified illustration, not measured data.</span>
+          <span lang="de">Vereinfachte Darstellung, keine Messdaten.</span>
+          <span lang="zh-Hant">簡化示意圖，非實測資料。</span>
+          <button type="button" class="replay" id="replay"><span lang="en">Replay</span><span lang="de">Noch einmal abspielen</span><span lang="zh-Hant">重播</span></button>
+        </figcaption>
+      </figure>
+
+      <div class="thesis-result">
+        <p class="figure"><span lang="en">97%</span><span lang="de">97&hairsp;%</span><span lang="zh-Hant">97%</span></p>
+        <p class="outcome">
+          <span lang="en">The best strategy reaches about 97% of the theoretical optimum on an RTX PRO 6000, a significant speedup over NVIDIA’s native GigaThread Engine scheduler.</span>
+          <span lang="de">Die beste Strategie erreicht auf einer RTX PRO 6000 rund 97&#8239;% des theoretischen Optimums, ein deutlicher Speedup gegenüber NVIDIAs nativem GigaThread-Engine-Scheduler.</span>
+          <span lang="zh-Hant">最佳策略在 RTX PRO 6000 上達到理論最佳值的約 97%，速度明顯優於 NVIDIA 原生的 GigaThread Engine 排程器。</span>
+        </p>
+        <div>
+          <h3><span lang="en">Four strategies, implemented in CUDA</span><span lang="de">Vier Strategien, umgesetzt in CUDA</span><span lang="zh-Hant">以 CUDA 實作的四種策略</span></h3>
+          <ul>
+            <li><span lang="en">SM partitioning (Green Contexts)</span><span lang="de">SM-Partitionierung (Green Contexts)</span><span lang="zh-Hant">SM 分割（Green Contexts）</span></li>
+            <li><span lang="en">Block-level kernel fusion</span><span lang="de">Kernel-Fusion auf Blockebene</span><span lang="zh-Hant">區塊層級的 kernel 融合</span></li>
+            <li><span lang="en">SM-centric throttling</span><span lang="de">SM-zentriertes Throttling</span><span lang="zh-Hant">以 SM 為中心的節流控制</span></li>
+            <li><span lang="en">Warp-level assignment</span><span lang="de">Zuweisung auf Warp-Ebene</span><span lang="zh-Hant">warp 層級的工作分配</span></li>
+          </ul>
+        </div>
+        <div class="thesis-meta">
+          <p class="thesis-title">
+            <span lang="en"><span class="screen-only">Full title: </span>Co-scheduling of compute- and memory-intensive kernels on a single NVIDIA GPU</span>
+            <span lang="de"><span class="screen-only">Voller Titel: </span>Co-Scheduling rechen- und speicherintensiver Kernels auf einer NVIDIA-GPU</span>
+            <span lang="zh-Hant"><span class="screen-only">論文題目：</span>在單一 NVIDIA GPU 上協同排程運算密集與記憶體密集的 kernel</span>
+          </p>
+          <p>
+          <span lang="en">Research group of Prof. Felix Schuhknecht, supervised by Justus Henneberg (NVIDIA). The compute-intensive kernel uses FMA chains and Tensor Cores.</span>
+          <span lang="de">Arbeitsgruppe Prof. Dr. Felix Schuhknecht, Betreuer: Justus Henneberg (NVIDIA). Der rechenintensive Kernel nutzt FMA-Ketten und Tensor Cores.</span>
+          <span lang="zh-Hant">隸屬 Felix Schuhknecht 教授研究團隊，由 Justus Henneberg（NVIDIA）指導。運算密集型 kernel 使用 FMA 運算鏈與 Tensor Core。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Projects ───────────── -->
+  <section class="wrap" id="projects">
+    <h2><span lang="en">Projects</span><span lang="de">Projekte</span><span lang="zh-Hant">專案</span></h2>
+    <div class="projects">
+
+      <article class="project wide" data-visual="riscv">
+        <div class="visual" aria-hidden="true"></div>
+        <h3>
+          <span lang="en">RISC-V processor on an FPGA</span>
+          <span lang="de">RISC-V-Prozessor auf einem FPGA</span>
+          <span lang="zh-Hant">在 FPGA 上實作 RISC-V 處理器</span>
+        </h3>
+        <p class="meta">
+          <span lang="en">FPGA Programming, grade 1.0, 2025 – 2026</span>
+          <span lang="de">FPGA-Programmierung, Note 1,0, 2025 – 2026</span>
+          <span lang="zh-Hant">FPGA 程式設計課程，成績 1.0，2025 – 2026</span>
+        </p>
+        <p>
+          <span lang="en">Designed in VHDL and Verilog with Lattice Diamond, including register file, RAM architectures and FIFOs. Resource usage analyzed in slices and lookup tables.</span>
+          <span lang="de">Entworfen in VHDL und Verilog mit Lattice Diamond, samt Registerbank, RAM-Architekturen und FIFOs. Ressourcenverbrauch in Slices und Look-up-Tables analysiert.</span>
+          <span lang="zh-Hant">以 VHDL 與 Verilog 在 Lattice Diamond 中設計，包含暫存器檔案、RAM 架構與 FIFO，並分析 slice 與查找表（LUT）的資源用量。</span>
+        </p>
+        <p>
+          <span lang="en">Also covered: CNN acceleration on FPGAs and ASICs, SRAM cell layout, cache architecture and HBM stacking.</span>
+          <span lang="de">Außerdem behandelt: CNN-Beschleunigung auf FPGAs und ASICs, SRAM-Zellen, Cache-Architektur und HBM-Stacking.</span>
+          <span lang="zh-Hant">課程另涵蓋 FPGA 與 ASIC 上的 CNN 加速、SRAM 單元佈局、快取架構與 HBM 堆疊。</span>
+        </p>
+      </article>
+
+      <article class="project wide" data-visual="gpu">
+        <div class="visual" aria-hidden="true"></div>
+        <h3>
+          <span lang="en">GPU programming with CUDA and SYCL</span>
+          <span lang="de">GPU-Programmierung mit CUDA und SYCL</span>
+          <span lang="zh-Hant">以 CUDA 與 SYCL 進行 GPU 程式設計</span>
+        </h3>
+        <p class="meta">
+          <span lang="en">Accelerated Computing with GPU, lecture and lab, 2025 – 2026</span>
+          <span lang="de">Accelerated Computing with GPU, Vorlesung und Praktikum, 2025 – 2026</span>
+          <span lang="zh-Hant">Accelerated Computing with GPU，課堂與實作，2025 – 2026</span>
+        </p>
+        <p>
+          <span lang="en">Parallel algorithms as CUDA kernels, tuned to the GPU memory hierarchy and shared memory. Also programmed Tensor Cores and RT Cores, with SYCL for heterogeneous programming.</span>
+          <span lang="de">Parallele Algorithmen als CUDA-Kernels, abgestimmt auf Speicherhierarchie und Shared Memory. Dazu Tensor Cores und RT Cores programmiert sowie SYCL für heterogene Programmierung.</span>
+          <span lang="zh-Hant">將平行演算法實作為 CUDA kernel，並針對 GPU 記憶體階層與共享記憶體最佳化。另撰寫 Tensor Core 與 RT Core 程式，並以 SYCL 進行異質運算程式設計。</span>
+        </p>
+        <p>
+          <span lang="en">Profiled with NVIDIA Nsight Systems and Nsight Compute, benchmarked against CPU implementations.</span>
+          <span lang="de">Profiling mit NVIDIA Nsight Systems und Nsight Compute, Vergleich mit CPU-Implementierungen.</span>
+          <span lang="zh-Hant">以 NVIDIA Nsight Systems 與 Nsight Compute 進行效能分析，並與 CPU 實作比較效能。</span>
+        </p>
+      </article>
+
+      <article class="project" data-visual="glyphs">
+        <div class="visual" aria-hidden="true"></div>
+        <h3>
+          <span lang="en">Neural network for Chinese characters</span>
+          <span lang="de">Neuronales Netz für chinesische Schriftzeichen</span>
+          <span lang="zh-Hant">中文字辨識神經網路</span>
+        </h3>
+        <p class="meta">
+          <span lang="en">Deep Learning, grade 1.0, 2025 – 2026</span>
+          <span lang="de">Deep Learning, Note 1,0, 2025 – 2026</span>
+          <span lang="zh-Hant">深度學習課程，成績 1.0，2025 – 2026</span>
+        </p>
+        <p>
+          <span lang="en">Recognizes Chinese characters automatically.</span>
+          <span lang="de">Erkennt chinesische Schriftzeichen automatisch.</span>
+          <span lang="zh-Hant">自動辨識中文字。</span>
+        </p>
+      </article>
+
+      <article class="project" data-visual="btree">
+        <div class="visual" aria-hidden="true"></div>
+        <h3>
+          <span lang="en">Database systems</span>
+          <span lang="de">Datenbanksysteme</span>
+          <span lang="zh-Hant">資料庫系統</span>
+        </h3>
+        <p class="meta">
+          <span lang="en">Database Engineering 1.0, seminar 1.0, lab, 2025 – 2026</span>
+          <span lang="de">Datenbank-Engineering 1,0, Seminar 1,0, Praktikum, 2025 – 2026</span>
+          <span lang="zh-Hant">資料庫工程 1.0，專題研討 1.0，實作課程，2025 – 2026</span>
+        </p>
+        <p>
+          <span lang="en">A database application in Scala and a DBMS project in SQL. Seminar with term paper and presentation.</span>
+          <span lang="de">Datenbankanwendung in Scala und DBMS-Projekt in SQL. Seminar mit Hausarbeit und Präsentation.</span>
+          <span lang="zh-Hant">以 Scala 開發資料庫應用程式，並以 SQL 完成資料庫管理系統（DBMS）專案。專題研討含書面報告與簡報。</span>
+        </p>
+      </article>
+
+      <article class="project" data-visual="lp">
+        <div class="visual" aria-hidden="true"></div>
+        <h3>
+          <span lang="en">Linear programming in fixed dimension</span>
+          <span lang="de">Lineare Programmierung in fester Dimension</span>
+          <span lang="zh-Hant">固定維度的線性規劃</span>
+        </h3>
+        <p class="meta">
+          <span lang="en">Algorithms Seminar with Prof. Ernst Althaus, 2026</span>
+          <span lang="de">Algorithmen-Seminar bei Prof. Dr. Ernst Althaus, 2026</span>
+          <span lang="zh-Hant">演算法專題研討，Ernst Althaus 教授，2026</span>
+        </p>
+        <p>
+          <span lang="en">Talk on Seidel’s randomized incremental algorithm, including the analysis of its expected <span class="nb">O(d! · n)</span> running time.</span>
+          <span lang="de">Vortrag zu Seidels randomisiertem inkrementellem Algorithmus, samt Analyse der erwarteten Laufzeit <span class="nb">O(d! · n)</span>.</span>
+          <span lang="zh-Hant">專題報告：Seidel 的隨機增量演算法，包含期望執行時間 <span class="nb">O(d! · n)</span> 的分析。</span>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ───────────── Education ───────────── -->
+  <section class="wrap" id="education">
+    <h2><span lang="en">Education</span><span lang="de">Ausbildung</span><span lang="zh-Hant">學歷</span></h2>
+
+    <div class="credits">
+      <div class="credit-cells" id="credits" aria-hidden="true"></div>
+      <p class="meta">
+        <span lang="en">164 of 180 ECTS credits completed. Each square is one credit.</span>
+        <span lang="de">164 von 180 ECTS bestanden. Jedes Quadrat ist ein Leistungspunkt.</span>
+        <span lang="zh-Hant">已修得 180 個 ECTS 學分中的 164 個。每一格代表一學分。</span>
+      </p>
+    </div>
+
+    <article class="entry">
+      <header>
+        <h3><span lang="en">B.Sc. Computer Science</span><span lang="de">B.Sc. Informatik</span><span lang="zh-Hant">資訊科學學士</span></h3>
+        <p>
+          <span lang="en">Johannes Gutenberg University Mainz. Minor in Management and Economics.</span>
+          <span lang="de">Johannes-Gutenberg-Universität Mainz. Nebenfach Wirtschaftswissenschaften.</span>
+          <span lang="zh-Hant">美因茲大學（Johannes Gutenberg-Universität Mainz），輔修經濟與管理。</span>
+        </p>
+        <p class="meta when">
+          <span lang="en">Oct 2023 – Mar 2027 (expected)</span>
+          <span lang="de">Okt. 2023 – März 2027 (voraussichtlich)</span>
+          <span lang="zh-Hant">2023 年 10 月 – 2027 年 3 月（預計）</span>
+        </p>
+      </header>
+      <div>
+        <p class="outcome">
+          <span lang="en">Overall grade 1.4, “very good”.<span class="print-only"> 164 of 180 ECTS credits completed.</span></span>
+          <span lang="de">Gesamtnote 1,4 („sehr gut“).<span class="print-only"> 164 von 180 ECTS bestanden.</span></span>
+          <span lang="zh-Hant">總成績 1.4（優等）。<span class="print-only">已修得 164／180 個 ECTS 學分。</span></span>
+        </p>
+        <p class="meta scale">
+          <span lang="en">German scale: 1.0 is the best grade. 1.4 corresponds to approx. 3.6/4.0.</span>
+          <span lang="zh-Hant">德國評分制以 1.0 為最高分，1.4 約相當於 GPA 3.6/4.0。</span>
+        </p>
+        <dl class="grades">
+          <div><dt><span lang="en">All mathematics modules</span><span lang="de">Alle Mathematikmodule</span><span lang="zh-Hant">所有數學課程</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Statistics for Computer Scientists</span><span lang="de">Statistik für Informatiker</span><span lang="zh-Hant">資訊科學統計學</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Complexity Theory</span><span lang="de">Komplexitätstheorie</span><span lang="zh-Hant">計算複雜度理論</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Algorithmic Geometry</span><span lang="de">Algorithmische Geometrie</span><span lang="zh-Hant">計算幾何</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Deep Learning</span><span lang="de">Deep Learning</span><span lang="zh-Hant">深度學習</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Database Engineering</span><span lang="de">Datenbank-Engineering</span><span lang="zh-Hant">資料庫工程</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Database Systems Seminar</span><span lang="de">Datenbanken-Seminar</span><span lang="zh-Hant">資料庫系統專題研討</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">FPGA Programming</span><span lang="de">FPGA-Programmierung</span><span lang="zh-Hant">FPGA 程式設計</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Introduction to Software Development</span><span lang="de">Einführung in die Softwareentwicklung</span><span lang="zh-Hant">軟體開發入門</span></dt><dd><span lang="en">1.0</span><span lang="de">1,0</span><span lang="zh-Hant">1.0</span></dd></div>
+          <div><dt><span lang="en">Operations Management</span><span lang="de">Operations Management</span><span lang="zh-Hant">作業管理</span></dt><dd><span lang="en">1.3</span><span lang="de">1,3</span><span lang="zh-Hant">1.3</span></dd></div>
+          <div><dt><span lang="en">Digital Circuits and Systems</span><span lang="de">Technische Grundlagen der Informatik</span><span lang="zh-Hant">數位電路與系統</span></dt><dd><span lang="en">1.7</span><span lang="de">1,7</span><span lang="zh-Hant">1.7</span></dd></div>
+        </dl>
+        <ul>
+          <li>
+            <span lang="en">Operations Management covered demand forecasting, facility location, process design, inventory management, production planning, scheduling, and linear and integer programming</span>
+            <span lang="de">Operations Management umfasste Nachfrageprognose, Standortplanung, Prozessgestaltung, Bestandsmanagement, Produktionsplanung, Scheduling sowie lineare und ganzzahlige Programmierung</span>
+            <span lang="zh-Hant">作業管理課程涵蓋需求預測、設施選址、流程設計、存貨管理、生產規劃、排程，以及線性規劃與整數規劃</span>
+          </li>
+          <li>
+            <span lang="en">Further coursework: Accelerated Computing with GPU (lecture and lab), Databases, Software Engineering (lecture and lab), Marketing. In progress: Management Accounting</span>
+            <span lang="de">Weitere Module: Accelerated Computing with GPU (Vorlesung und Praktikum), Datenbanken, Software Engineering (Vorlesung und Praktikum), Absatzwirtschaft. Laufend: Internes Rechnungswesen</span>
+            <span lang="zh-Hant">其他課程：Accelerated Computing with GPU（課堂與實作）、資料庫、軟體工程（課堂與實作）、行銷學。修習中：管理會計</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <header>
+        <h3>Abitur</h3>
+        <p>
+          <span lang="en">Goethe-Gymnasium Düsseldorf. German university entrance qualification.</span>
+          <span lang="de">Goethe-Gymnasium Düsseldorf. Allgemeine Hochschulreife.</span>
+          <span lang="zh-Hant">杜塞道夫歌德文理中學（Goethe-Gymnasium Düsseldorf），德國大學入學資格。</span>
+        </p>
+        <p class="meta when">2018 – 2023</p>
+      </header>
+      <div>
+        <p class="outcome">
+          <span lang="en">Final grade 1.0, top of the class.</span>
+          <span lang="de">Note 1,0, Jahrgangsbester.</span>
+          <span lang="zh-Hant">成績 1.0，全年級第一名。</span>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ───────────── Scholarships and engagement ───────────── -->
+  <section class="wrap" id="engagement">
+    <h2><span lang="en">Scholarships and engagement</span><span lang="de">Stipendien und Engagement</span><span lang="zh-Hant">獎學金與其他經歷</span></h2>
+    <dl class="rows">
+      <div>
+        <dt><span lang="en">Since May 2026</span><span lang="de">Seit Mai 2026</span><span lang="zh-Hant">2026 年 5 月起</span></dt>
+        <dd>
+          <strong><span lang="en">German Academic Scholarship Foundation (Studienstiftung des deutschen Volkes)</span><span lang="de">Studienstiftung des deutschen Volkes</span><span lang="zh-Hant">德國國家學術基金會（Studienstiftung des deutschen Volkes）</span></strong>
+          <span lang="en">Highly selective national scholarship, awarded to about 0.5% of students in Germany.</span>
+          <span lang="de">Begabtenförderung für rund 0,5&#8239;% der Studierenden in Deutschland.</span>
+          <span lang="zh-Hant">極具競爭力的全國性獎學金，僅約 0.5% 的德國大學生獲選。</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">Feb 2024 – May 2026</span><span lang="de">Feb. 2024 – Mai 2026</span><span lang="zh-Hant">2024 年 2 月 – 2026 年 5 月</span></dt>
+        <dd>
+          <strong>Evangelisches Studienwerk Villigst</strong>
+          <span lang="en">Scholarship from one of Germany’s 13 state-funded scholarship foundations.</span>
+          <span lang="de">Stipendium eines der 13 staatlich geförderten Begabtenförderungswerke.</span>
+          <span lang="zh-Hant">獎學金，由德國 13 個獲政府資助的獎學金機構之一頒發。</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">Aug 2025 – Sep 2026</span><span lang="de">Aug. 2025 – Sep. 2026</span><span lang="zh-Hant">2025 年 8 月 – 2026 年 9 月</span></dt>
+        <dd>
+          <strong><span lang="en">Tutor, Database Systems Lab</span><span lang="de">Tutor, Datenbanken-Praktikum</span><span lang="zh-Hant">助教，資料庫實作課程</span></strong>
+          <span lang="en">Mainz University</span>
+          <span lang="de">Universität Mainz</span>
+          <span lang="zh-Hant">美因茲大學</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">Oct 2024 – Feb 2025</span><span lang="de">Okt. 2024 – Feb. 2025</span><span lang="zh-Hant">2024 年 10 月 – 2025 年 2 月</span></dt>
+        <dd>
+          <strong><span lang="en">Tutor, Mathematics for Computer Scientists and Introduction to Programming</span><span lang="de">Tutor, Mathematik für Informatiker und Einführung in die Programmierung</span><span lang="zh-Hant">助教，資訊科學數學與程式設計入門</span></strong>
+          <span lang="en">Mainz University</span>
+          <span lang="de">Universität Mainz</span>
+          <span lang="zh-Hant">美因茲大學</span>
+        </dd>
+      </div>
+      <div>
+        <dt><span lang="en">Since 2023</span><span lang="de">Seit 2023</span><span lang="zh-Hant">2023 年起</span></dt>
+        <dd>
+          <strong><span lang="en">German Informatics Society (GI)</span><span lang="de">Gesellschaft für Informatik (GI) e.&#8239;V.</span><span lang="zh-Hant">德國資訊學會（Gesellschaft für Informatik, GI）</span></strong>
+          <span lang="en">Active member</span>
+          <span lang="de">Aktives Mitglied</span>
+          <span lang="zh-Hant">活躍會員</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ───────────── Skills ───────────── -->
+  <section class="wrap" id="skills">
+    <h2><span lang="en">Skills</span><span lang="de">Kenntnisse</span><span lang="zh-Hant">專業技能</span></h2>
+    <dl class="rows">
+      <div>
+        <dt><span lang="en">GPU and parallel computing</span><span lang="de">GPU und Parallelrechnen</span><span lang="zh-Hant">GPU 與平行運算</span></dt>
+        <dd>CUDA, SYCL, NVIDIA Nsight Systems, Nsight Compute</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Hardware design</span><span lang="de">Hardwareentwurf</span><span lang="zh-Hant">硬體設計</span></dt>
+        <dd><span lang="en">VHDL, Verilog, FPGA design flow (Lattice Diamond), RISC-V, ASICs</span><span lang="de">VHDL, Verilog, FPGA-Design (Lattice Diamond), RISC-V, ASICs</span><span lang="zh-Hant">VHDL、Verilog、FPGA 設計流程（Lattice Diamond）、RISC-V、ASIC</span></dd>
+      </div>
+      <div>
+        <dt><span lang="en">Programming</span><span lang="de">Programmierung</span><span lang="zh-Hant">程式設計</span></dt>
+        <dd>C/C++, Python (pandas, PyTorch), Scala, SQL, Linux, Git</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Data and machine learning</span><span lang="de">Daten und maschinelles Lernen</span><span lang="zh-Hant">資料與機器學習</span></dt>
+        <dd><span lang="en">Machine learning, neural networks, statistics, Power BI, Tableau</span><span lang="de">Maschinelles Lernen, neuronale Netze, Statistik, Power BI, Tableau</span><span lang="zh-Hant">機器學習、神經網路、統計、Power BI、Tableau</span></dd>
+      </div>
+      <div>
+        <dt><span lang="en">Databases</span><span lang="de">Datenbanken</span><span lang="zh-Hant">資料庫</span></dt>
+        <dd><span lang="en">Oracle, AWS data pipelines, database design, internals (PAX, <span class="nb">B+-trees</span>, compression)</span><span lang="de">Oracle, AWS-Datenpipelines, Datenbankentwurf, Datenbankinterna (PAX, <span class="nb">B+-Bäume</span>, Kompression)</span><span lang="zh-Hant">Oracle、AWS 資料管線、資料庫設計、資料庫內部機制（PAX、B+ 樹、壓縮）</span></dd>
+      </div>
+      <div>
+        <dt><span lang="en">Optimization and operations</span><span lang="de">Optimierung und Operations</span><span lang="zh-Hant">最佳化與營運</span></dt>
+        <dd><span lang="en">Linear and integer programming, scheduling and dispatching heuristics, production planning, KPI design, process analysis</span><span lang="de">Lineare und ganzzahlige Programmierung, Scheduling- und Dispatching-Heuristiken, Produktionsplanung, KPI-Entwurf, Prozessanalyse</span><span lang="zh-Hant">線性規劃與整數規劃、排程與派工啟發式演算法、生產規劃、KPI 設計、流程分析</span></dd>
+      </div>
+      <div>
+        <dt><span lang="en">Languages</span><span lang="de">Sprachen</span><span lang="zh-Hant">語言</span></dt>
+        <dd><span lang="en">German (native), English (C1), Mandarin (B1)</span><span lang="de">Deutsch (Muttersprache), Englisch (C1), Mandarin (B1)</span><span lang="zh-Hant">德文（母語）、英文（C1）、中文（B1）</span></dd>
+      </div>
+      <div>
+        <dt><span lang="en">Interests</span><span lang="de">Interessen</span><span lang="zh-Hant">興趣</span></dt>
+        <dd>
+          <span lang="en">Ultramarathons, swimming, chess, learning Mandarin. The semiconductor industry, GPU architectures, artificial intelligence and financial markets</span>
+          <span lang="de">Ultramarathon, Schwimmen, Schach, Mandarin lernen. Halbleiterindustrie, GPU-Architekturen, künstliche Intelligenz und Finanzmärkte</span>
+          <span lang="zh-Hant">超級馬拉松、游泳、西洋棋、學習中文。半導體產業、GPU 架構、人工智慧與金融市場</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+
+<!-- ───────────── Contact ───────────── -->
+<footer class="contact" id="contact">
+  <div class="film-strip" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2><span lang="en">Get in touch</span><span lang="de">Kontakt</span><span lang="zh-Hant">歡迎聯絡我</span></h2>
+    <p class="email"><a href="mailto:josualoos05@gmail.com">josualoos05<wbr>@gmail.com</a></p>
+    <p class="actions">
+      <button type="button" class="button light" data-print><span lang="en">Save CV as PDF</span><span lang="de">Lebenslauf als PDF</span><span lang="zh-Hant">將履歷存成 PDF</span></button>
+      <!-- Paste your profile addresses between the quotes of href. Empty links stay hidden. -->
+      <a class="button light" href="" data-profile>LinkedIn</a>
+      <a class="button light" href="" data-profile>GitHub</a>
+    </p>
+    <p class="fine">© Josua Loos</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
